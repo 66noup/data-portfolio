@@ -1,0 +1,17 @@
+﻿skill_id,skill_name,skill_category,experience_months,last_used_date,related_projects
+SK01,Excel,Data Analysis,24,2026-10-30,"P01,P02"
+SK02,SQL,Database,18,2026-11-05,P01
+SK03,T-SQL,Database,12,2026-10-20,P01
+SK04,SSMS,Database Management,12,2026-10-20,P01
+SK05,DBeaver,Database Management,6,2026-09-30,
+SK06,Power BI,Data Visualization,10,2026-08-04,P01
+SK07,Tableau,Data Visualization,3,2026-10-15,
+SK08,Python,Programming,18,2026-11-08,"P01,P03"
+SK09,Pandas,Data Analysis,14,2026-11-08,"P01,P03"
+SK10,NumPy,Data Analysis,10,2026-10-25,P03
+SK11,Data Cleaning,Data Processing,14,2026-08-04,"P01,P03"
+SK12,Data Visualization,Data Analysis,14,2026-10-25,"P01,P03"
+SK13,Exploratory Data Analysis,Data Analysis,10,2026-10-25,P03
+SK14,Statistical Analysis,Statistics,8,2026-10-10,P03
+SK15,n8n,Workflow Automation,2,2026-09-15,
+SK16,Kafka,Data Engineering,1,2026-09-01,

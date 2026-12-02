@@ -1,0 +1,329 @@
+{
+  "P01": {
+    "is_sample": true,
+    "objective": "Xây dựng Customer Voice Dashboard để đo lường trải nghiệm khách hàng (CSAT, NPS) và theo dõi mức hoàn thành KPI so với kế hoạch của từng cụm, phân khúc và đơn vị. Qua đó đánh giá hiệu quả chương trình khách hàng thân thiết của CTCP POPPLIFE.",
+    "problem": "Kết quả khảo sát khách hàng chưa được tổng hợp tập trung. Ban điều hành chưa biết CSAT và NPS từng tháng có đạt mục tiêu không, cụm hoặc đơn vị nào đang dưới chuẩn, và nhóm yếu tố trải nghiệm nào cần cải thiện.",
+    "model_tables": [
+      {
+        "name": "fact_survey_actual",
+        "type": "Fact",
+        "desc": "Kết quả khảo sát thực tế (điểm CSAT, NPS)"
+      },
+      {
+        "name": "dim_period",
+        "type": "Dimension",
+        "desc": "Thời gian: năm, tháng, tên tháng"
+      },
+      {
+        "name": "dim_org_unit / vw_org_unit_flat",
+        "type": "Dimension",
+        "desc": "Cơ cấu tổ chức: cụm (cluster), phân khúc (segment), đơn vị (site)"
+      },
+      {
+        "name": "dim_channel",
+        "type": "Dimension",
+        "desc": "Kênh khảo sát / tiếp xúc khách hàng"
+      },
+      {
+        "name": "dim_component",
+        "type": "Dimension",
+        "desc": "Nhóm yếu tố trải nghiệm"
+      },
+      {
+        "name": "dim_kpi",
+        "type": "Dimension",
+        "desc": "Danh mục chỉ tiêu KPI"
+      },
+      {
+        "name": "cfg_kpi_year_plan",
+        "type": "Config",
+        "desc": "Kế hoạch KPI theo năm"
+      },
+      {
+        "name": "cfg_kpi_plan_allocation (+ _component)",
+        "type": "Config",
+        "desc": "Phân bổ kế hoạch KPI theo tháng và theo thành phần"
+      },
+      {
+        "name": "cfg_kpi_component_weight / cfg_plan_weight",
+        "type": "Config",
+        "desc": "Trọng số các thành phần KPI"
+      },
+      {
+        "name": "_Measures",
+        "type": "Measure table",
+        "desc": "Bảng chứa các measure DAX"
+      },
+      {
+        "name": "Month12, MonthOffset, PlanMonth, YearSlicer, Parameter, ReportColumns",
+        "type": "Hỗ trợ",
+        "desc": "Bảng phụ cho slicer, tham số và cột báo cáo động"
+      }
+    ],
+    "columns": [
+      {
+        "name": "response_id",
+        "type": "Text (ID)",
+        "desc": "Mã phiếu khảo sát (dữ liệu mẫu)"
+      },
+      {
+        "name": "survey_date",
+        "type": "Datetime",
+        "desc": "Ngày khảo sát"
+      },
+      {
+        "name": "cluster_name",
+        "type": "Categorical",
+        "desc": "Cụm"
+      },
+      {
+        "name": "unit_name",
+        "type": "Categorical",
+        "desc": "Đơn vị / điểm bán"
+      },
+      {
+        "name": "channel",
+        "type": "Categorical",
+        "desc": "Kênh"
+      },
+      {
+        "name": "component",
+        "type": "Categorical",
+        "desc": "Nhóm yếu tố trải nghiệm"
+      },
+      {
+        "name": "csat_score",
+        "type": "Numeric (1–5)",
+        "desc": "Điểm hài lòng; T2B = tỷ lệ chấm 4–5"
+      },
+      {
+        "name": "nps_score",
+        "type": "Numeric (0–10)",
+        "desc": "Mức sẵn sàng giới thiệu; NPS = %Promoter − %Detractor"
+      }
+    ],
+    "preprocessing": [
+      "Nạp dữ liệu khảo sát và các bảng cấu hình KPI vào Power BI, làm sạch bằng Power Query (đổi kiểu dữ liệu, chuẩn hóa tên cụm/đơn vị, loại dòng trống).",
+      "Làm phẳng cây tổ chức thành view vw_org_unit_flat (cụm → phân khúc → đơn vị) để lọc và drill-down.",
+      "Xây dựng mô hình Star Schema: fact_survey_actual nối với các bảng dim_period, dim_org_unit, dim_channel, dim_component, dim_kpi.",
+      "Tạo các bảng cfg_* để phân bổ kế hoạch KPI năm xuống từng tháng, theo trọng số từng thành phần.",
+      "Viết measure DAX: CSAT Actual (%), CSAT T2B %, NPS, KPI Target, % Completion Annual, CSAT vs Target %.",
+      "Tạo bảng tham số và slicer (năm, cụm) để người xem lọc báo cáo."
+    ],
+    "eda_findings": [
+      "So sánh CSAT Actual với CSAT Plan theo tháng để biết tháng nào chưa đạt mục tiêu.",
+      "Theo dõi xu hướng NPS so với NPS Target và mối liên hệ giữa CSAT với NPS.",
+      "VOC Health Map: bảng nhiệt CSAT T2B % so với mục tiêu theo cụm và đơn vị, giúp phát hiện điểm yếu.",
+      "Biểu đồ radar trải nghiệm theo nhóm yếu tố cho thấy yếu tố nào được đánh giá thấp nhất."
+    ],
+    "visualizations": [
+      "Trang Overview: 4 thẻ KPI (KPI Target, CSAT Actual, % Completion Annual, NPS), cột CSAT Actual/Plan, đồng hồ Completion, bảng Cluster/Segment/Site Actual vs Target kèm sparkline NPS, đường NPS Target vs Actual.",
+      "Trang Analysis: thẻ CSAT và NPS trung bình toàn hệ thống, bảng VOC Health Map, đường xu hướng hoàn thành KPI, NPS và %Completion, CSAT vs NPS, radar trải nghiệm theo nhóm yếu tố.",
+      "Các biểu đồ bên dưới được vẽ lại bằng Plotly trên dữ liệu mẫu, để mô phỏng bố cục của báo cáo."
+    ],
+    "results_summary": "Hoàn thành Customer Voice Dashboard 2 trang (Overview và Analysis) với 18 visual. Người xem lọc được theo năm và cụm để theo dõi CSAT, NPS và % hoàn thành KPI so với kế hoạch.",
+    "kpis": [
+      {
+        "label": "Trang báo cáo",
+        "value": "2"
+      },
+      {
+        "label": "Visual",
+        "value": "18"
+      },
+      {
+        "label": "Bảng trong mô hình",
+        "value": "20"
+      },
+      {
+        "label": "Measure DAX dùng trong báo cáo",
+        "value": "11"
+      }
+    ],
+    "measures": [
+      "CSAT Actual (%)",
+      "CSAT T2B % (By Month)",
+      "CSAT Overall (System Avg)",
+      "CSAT vs Target %",
+      "CSAT KPI Achievement (%)",
+      "KPI Target (CSAT Overall, Month)",
+      "Actual vs Plan (Month)",
+      "NPS (By Month)",
+      "NPS Overall (System Avg)",
+      "KPI NPS (CSAT Overall, Month)",
+      "%Completion Annual"
+    ],
+    "conclusion": "Dashboard giúp phát hiện nhanh tháng, cụm và đơn vị chưa đạt KPI trải nghiệm, từ đó ưu tiên cải thiện các nhóm yếu tố bị chấm điểm thấp.",
+    "notebook_url": "",
+    "colab_url": ""
+  },
+  "P02": {
+    "is_sample": true,
+    "objective": "Xây dựng kế hoạch kinh doanh cho thương hiệu thời trang NÉBULA, dựa trên số liệu khảo sát khách hàng mục tiêu.",
+    "problem": "Cần biết khách hàng trẻ chi bao nhiêu cho thời trang, thích mua qua kênh nào và sẵn sàng trả mức giá nào, để định giá sản phẩm và chọn kênh bán phù hợp.",
+    "columns": [
+      {
+        "name": "respondent_id",
+        "type": "Text (ID)",
+        "desc": "Mã người trả lời khảo sát"
+      },
+      {
+        "name": "age",
+        "type": "Numeric",
+        "desc": "Tuổi"
+      },
+      {
+        "name": "age_group",
+        "type": "Categorical",
+        "desc": "Nhóm tuổi"
+      },
+      {
+        "name": "gender",
+        "type": "Categorical",
+        "desc": "Giới tính"
+      },
+      {
+        "name": "income_group",
+        "type": "Categorical",
+        "desc": "Nhóm thu nhập"
+      },
+      {
+        "name": "preferred_channel",
+        "type": "Categorical",
+        "desc": "Kênh mua sắm ưa thích"
+      },
+      {
+        "name": "monthly_spend",
+        "type": "Numeric (VND)",
+        "desc": "Chi tiêu thời trang mỗi tháng"
+      },
+      {
+        "name": "price_willing",
+        "type": "Numeric (VND)",
+        "desc": "Mức giá sẵn sàng trả cho 1 sản phẩm"
+      }
+    ],
+    "preprocessing": [
+      "Xuất kết quả khảo sát từ Google Forms ra Excel.",
+      "Loại các phiếu trả lời trùng lặp hoặc trả lời không hợp lệ.",
+      "Chuẩn hóa câu trả lời dạng khoảng (ví dụ \"500k - 1 triệu\") thành giá trị số.",
+      "Điền giá trị thiếu và nhóm tuổi, thu nhập thành các phân khúc."
+    ],
+    "eda_findings": [
+      "Nhóm 18–24 tuổi chiếm tỷ trọng lớn nhất trong mẫu khảo sát.",
+      "Kênh online (sàn TMĐT và mạng xã hội) được ưa chuộng hơn cửa hàng.",
+      "Mức giá sẵn sàng trả tăng dần theo tuổi và thu nhập."
+    ],
+    "visualizations": [
+      "Biểu đồ cột: chi tiêu trung bình theo nhóm tuổi.",
+      "Biểu đồ cột: số người theo kênh mua sắm ưa thích.",
+      "Biểu đồ phân tán: tuổi và mức giá sẵn sàng trả."
+    ],
+    "results_summary": "Hoàn thành kế hoạch kinh doanh với khung giá sản phẩm tầm trung, ưu tiên kênh online, kèm dự báo tài chính 3 năm.",
+    "kpis": [
+      {
+        "label": "Thành viên nhóm",
+        "value": "5"
+      },
+      {
+        "label": "Mảng kế hoạch",
+        "value": "5"
+      },
+      {
+        "label": "Năm dự báo",
+        "value": "3"
+      }
+    ],
+    "conclusion": "Định vị NÉBULA ở phân khúc tầm trung cho giới trẻ, tập trung bán qua sàn TMĐT và mạng xã hội.",
+    "notebook_url": "",
+    "colab_url": ""
+  },
+  "P03": {
+    "is_sample": true,
+    "objective": "Khám phá dữ liệu khách hàng và giao dịch để hiểu hành vi mua hàng.",
+    "problem": "Doanh nghiệp chưa biết nhóm sản phẩm nào đóng góp doanh thu nhiều nhất, giá trị đơn hàng phân bố ra sao và doanh thu thay đổi theo thời gian thế nào.",
+    "columns": [
+      {
+        "name": "order_id",
+        "type": "Text (ID)",
+        "desc": "Mã đơn hàng"
+      },
+      {
+        "name": "customer_id",
+        "type": "Text (ID)",
+        "desc": "Mã khách hàng"
+      },
+      {
+        "name": "order_date",
+        "type": "Datetime",
+        "desc": "Ngày đặt hàng"
+      },
+      {
+        "name": "category",
+        "type": "Categorical",
+        "desc": "Nhóm sản phẩm"
+      },
+      {
+        "name": "city",
+        "type": "Categorical",
+        "desc": "Thành phố"
+      },
+      {
+        "name": "payment_method",
+        "type": "Categorical",
+        "desc": "Phương thức thanh toán"
+      },
+      {
+        "name": "quantity",
+        "type": "Numeric",
+        "desc": "Số lượng"
+      },
+      {
+        "name": "unit_price",
+        "type": "Numeric (VND)",
+        "desc": "Đơn giá"
+      },
+      {
+        "name": "order_value",
+        "type": "Numeric (VND)",
+        "desc": "Giá trị đơn hàng"
+      }
+    ],
+    "preprocessing": [
+      "Đọc dữ liệu CSV bằng Pandas, kiểm tra kiểu dữ liệu với info() và describe().",
+      "Loại bỏ đơn hàng trùng lặp.",
+      "Điền giá trị thiếu: cột số dùng trung vị, cột phân loại dùng mode.",
+      "Chuyển order_date sang kiểu datetime, tạo cột tháng.",
+      "Tính lại order_value = quantity × unit_price để kiểm tra tính nhất quán."
+    ],
+    "eda_findings": [
+      "Giá trị đơn hàng lệch phải: phần lớn đơn có giá trị nhỏ, một số ít đơn rất lớn.",
+      "Điện tử là nhóm có đơn giá và tổng doanh thu cao nhất.",
+      "Doanh thu tăng vào các tháng cuối năm (mùa mua sắm).",
+      "order_value tương quan mạnh với unit_price, nhưng tương quan yếu với quantity."
+    ],
+    "visualizations": [
+      "Biểu đồ đường: doanh thu và số đơn theo tháng.",
+      "Biểu đồ cột: doanh thu theo nhóm sản phẩm.",
+      "Biểu đồ histogram: phân phối giá trị đơn hàng."
+    ],
+    "results_summary": "Rút ra insight về nhóm sản phẩm chủ lực và mùa vụ mua sắm, làm cơ sở cho kế hoạch tồn kho và khuyến mãi.",
+    "kpis": [
+      {
+        "label": "Biểu đồ phân tích",
+        "value": "6"
+      },
+      {
+        "label": "Insight chính",
+        "value": "4"
+      },
+      {
+        "label": "Thư viện dùng",
+        "value": "4"
+      }
+    ],
+    "conclusion": "Ưu tiên tồn kho nhóm Điện tử trước mùa cuối năm, và tạo combo khuyến mãi để tăng giá trị cho các đơn nhỏ.",
+    "notebook_url": "",
+    "colab_url": ""
+  }
+}
