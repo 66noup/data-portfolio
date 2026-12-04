@@ -1,0 +1,17 @@
+profile_id,cert_name,issuing_organization,cert_category,issue_date,expiry_date,credential_id,credential_url,status,days_remaining
+PF01,Microsoft Certified: Power BI Data Analyst Associate (PL-300),Microsoft,Data Visualization,2025-12-10,2026-12-10,MS-PL300-88291,https://learn.microsoft.com/cert/88291,Expiring Soon,21
+PF01,Google Data Analytics Professional Certificate,Google / Coursera,Data Analysis,2025-08-15,2028-08-15,COURSERA-77412,https://coursera.org/verify/77412,Active,635
+PF01,Python for Data Science and Machine Learning,Coursera / DataCamp,Programming,2026-01-20,2029-01-20,DC-PY-30918,https://datacamp.com/statement/30918,Active,793
+PF01,SQL for Data Analysis,Coursera / DataCamp,Database,2025-05-05,2028-05-05,DC-SQL-11204,https://datacamp.com/statement/11204,Active,533
+PF01,AWS Certified Cloud Practitioner (CLF-C02),Amazon Web Services,Cloud Computing,2023-09-01,2026-09-01,AWS-CCP-55019,https://aws.amazon.com/verification/55019,Expired,-79
+PF01,Tableau Desktop Specialist,Tableau,Data Visualization,2026-04-12,2029-04-12,TAB-DS-64920,https://credly.com/badges/64920,Active,875
+PF01,Microsoft Certified: Azure Data Fundamentals (DP-900),Microsoft,Database,2026-06-18,2027-06-18,MS-DP900-99104,https://learn.microsoft.com/cert/99104,Active,211
+PF01,Google Business Intelligence Professional Certificate,Google / Coursera,Business Intelligence,2026-02-14,2029-02-14,COURSERA-81920,https://coursera.org/verify/81920,Active,818
+PF01,IBM Data Engineering Professional Certificate,IBM / Coursera,Data Engineering,2026-03-25,2029-03-25,IBM-DE-44210,https://coursera.org/verify/44210,Active,857
+PF01,Data Analyst Associate Certification,DataCamp,Data Analysis,2025-11-30,2027-11-30,DC-DA-72015,https://datacamp.com/certificate/72015,Active,376
+PF01,Microsoft Office Specialist: Excel Expert (MO-201),Microsoft,Data Analysis,2024-07-10,2027-07-10,MS-MO201-31942,https://certiport.com/verify/31942,Active,233
+PF01,dbt Analytics Engineering Certification,dbt Labs,Data Engineering,2026-05-09,2028-05-09,DBT-AE-60481,https://credentials.getdbt.com/60481,Active,537
+PF01,SnowPro Core Certification,Snowflake,Data Engineering,2024-10-15,2026-10-15,SNW-CORE-19823,https://achieve.snowflake.com/19823,Expired,-35
+PF01,Google Cloud Digital Leader,Google Cloud,Cloud Computing,2025-11-28,2026-11-28,GCP-CDL-50391,https://google.accredible.com/50391,Expiring Soon,9
+PF01,Machine Learning Specialization,DeepLearning.AI / Coursera,Machine Learning,2026-07-22,2029-07-22,DLAI-ML-93412,https://coursera.org/verify/93412,Active,976
+PF01,Apache Airflow Fundamentals,Astronomer,Data Engineering,2026-08-30,2028-08-30,AST-AF-28475,https://credly.com/badges/28475,Active,650

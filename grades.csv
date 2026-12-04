@@ -1,0 +1,29 @@
+semester_id,semester_name,academic_year,semester_start,course_code,course_name,course_group,credits,score,status
+HK1,Fall 2024,2024–2025,2024-09-01,COM107,Tin học văn phòng (Excel),Đại cương,3,8.6,Đạt
+HK1,Fall 2024,2024–2025,2024-09-01,PRO101,Nhập môn lập trình Python,Cơ sở ngành,3,8.2,Đạt
+HK1,Fall 2024,2024–2025,2024-09-01,SKI101,Kỹ năng học tập,Đại cương,2,8.8,Đạt
+HK1,Fall 2024,2024–2025,2024-09-01,ENT111,Tiếng Anh 1,Đại cương,3,7.4,Đạt
+HK2,Spring 2025,2024–2025,2025-01-06,DAT102,Cơ sở dữ liệu (SQL),Cơ sở ngành,3,8.4,Đạt
+HK2,Spring 2025,2024–2025,2025-01-06,MAT201,Xác suất thống kê,Cơ sở ngành,3,7.6,Đạt
+HK2,Spring 2025,2024–2025,2025-01-06,PRO102,Lập trình Python nâng cao,Cơ sở ngành,3,8.1,Đạt
+HK2,Spring 2025,2024–2025,2025-01-06,ENT121,Tiếng Anh 2,Đại cương,3,7.6,Đạt
+HK3,Summer 2025,2024–2025,2025-05-05,DAT201,Xử lý dữ liệu với Pandas & NumPy,Chuyên ngành,3,8.5,Đạt
+HK3,Summer 2025,2024–2025,2025-05-05,DAT202,Quản trị CSDL SQL Server,Chuyên ngành,3,8.0,Đạt
+HK3,Summer 2025,2024–2025,2025-05-05,BUS101,Nghiệp vụ kinh doanh cơ bản,Cơ sở ngành,3,7.9,Đạt
+HK3,Summer 2025,2024–2025,2025-05-05,ENT211,Tiếng Anh 3,Đại cương,3,4.6,Chưa đạt
+HK4,Fall 2025,2025–2026,2025-09-01,DAT203,"Trực quan hóa dữ liệu (Matplotlib, Seaborn)",Chuyên ngành,3,8.7,Đạt
+HK4,Fall 2025,2025–2026,2025-09-01,DAT204,Phân tích dữ liệu khám phá (EDA),Chuyên ngành,3,8.3,Đạt
+HK4,Fall 2025,2025–2026,2025-09-01,DAT205,Báo cáo với Power BI,Chuyên ngành,3,9.0,Đạt
+HK4,Fall 2025,2025–2026,2025-09-01,ENT211R,Tiếng Anh 3 (học lại),Đại cương,3,6.8,Đạt
+HK4,Fall 2025,2025–2026,2025-09-01,POL101,Chính trị,Đại cương,3,7.6,Đạt
+HK5,Spring 2026,2025–2026,2026-01-05,DAT301,Khai phá dữ liệu,Chuyên ngành,3,7.9,Đạt
+HK5,Spring 2026,2025–2026,2026-01-05,MAT301,Thống kê ứng dụng trong kinh doanh,Chuyên ngành,3,8.1,Đạt
+HK5,Spring 2026,2025–2026,2026-01-05,DAT302,Dashboard với Tableau,Chuyên ngành,3,8.4,Đạt
+HK5,Spring 2026,2025–2026,2026-01-05,SKI201,Kỹ năng làm việc nhóm,Đại cương,2,9.0,Đạt
+HK6,Summer 2026,2025–2026,2026-05-04,PRJ301,Dự án 1 – Báo cáo Power BI,Dự án,3,8.8,Đạt
+HK6,Summer 2026,2025–2026,2026-05-04,DAT303,Học máy cơ bản,Chuyên ngành,3,7.6,Đạt
+HK6,Summer 2026,2025–2026,2026-05-04,BUS201,Khởi sự doanh nghiệp,Cơ sở ngành,3,8.9,Đạt
+HK6,Summer 2026,2025–2026,2026-05-04,ENT301,Tiếng Anh chuyên ngành,Đại cương,3,7.7,Đạt
+HK7,Fall 2026,2026–2027,2026-09-07,DAT401,Học máy ứng dụng,Chuyên ngành,3,,Đang học
+HK7,Fall 2026,2026–2027,2026-09-07,DAT402,Nhập môn Data Engineering,Chuyên ngành,3,,Đang học
+HK7,Fall 2026,2026–2027,2026-09-07,PRJ401,Dự án 2 – Phân tích dữ liệu,Dự án,3,,Đang học

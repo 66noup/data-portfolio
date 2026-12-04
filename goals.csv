@@ -1,0 +1,9 @@
+goal_id,goal_name,category,metric,target,manual_current,direction,unit,deadline
+G01,Đạt GPA tích lũy từ 8.0 trở lên,Học tập,gpa,8.0,,higher,điểm,2027-06-30
+G02,Hoàn thành 90 tín chỉ,Học tập,credits,90,,higher,tín chỉ,2027-06-30
+G03,Không còn môn chưa đạt,Học tập,failed_open,0,,lower,môn,2027-06-30
+G04,Đạt ít nhất 10 chứng chỉ chuyên ngành,Chứng chỉ,certificates,10,,higher,chứng chỉ,2026-12-31
+G05,Hoàn thành 3 dự án dữ liệu,Dự án,projects,3,,higher,dự án,2026-12-31
+G06,Tích lũy 20 kỹ năng chuyên môn,Kỹ năng,skills,20,,higher,kỹ năng,2026-12-31
+G07,Python đạt mức thành thạo 85/100,Kỹ năng,skill:Python,85,,higher,điểm,2026-12-31
+G08,Nhóm Machine Learning đạt trung bình 60/100,Kỹ năng,group:Machine Learning,60,,higher,điểm,2027-03-31
